@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1">
+
+    <!-- CATEGORIA GENERAL: MENU -->
+    <category>
+        <pattern>MENU</pattern>
+        <template>
+            Nuestro menu se divide en tres categorias principales: bebidas, comida y postres.
+            Puedes preguntarme por BEBIDAS, COMIDA o POSTRES para ver mas detalles.
+        </template>
+    </category>
+
+    <category>
+        <pattern>HOLA</pattern>
+        <template>¡Hola! Bienvenido. Escribe MENU para ver nuestras opciones.</template>
+    </category>
+
+    <!-- CATCH ALL (Por si escriben algo que no entendemos) -->
+    <category>
+        <pattern>*</pattern>
+        <template>No entendí eso. Por favor escribe MENU para ver qué ofrezco.</template>
+    </category>
+
+    <!-- ===================== -->
+    <!--        BEBIDAS        -->
+    <!-- ===================== -->
+
+    <category>
+        <pattern>BEBIDAS</pattern>
+        <template>
+            En bebidas contamos con refrescos, bebidas naturales y bebidas calientes.
+            Puedes preguntar por BEBIDAS REFRESCOS, BEBIDAS NATURALES o BEBIDAS CALIENTES.
+        </template>
+    </category>
+
+    <!-- BEBIDAS: REFRESCOS -->
+    <category>
+        <pattern>BEBIDAS REFRESCOS</pattern>
+        <template>
+            En refrescos tenemos: Coca Cola, Coca Cola Light, Coca Cola Zero, Pepsi, Pepsi Light, Pepsi Black, Sprite, Fanta, 7Up, Sidral Mundet y otras opciones segun disponibilidad.
+        </template>
+    </category>
+
+    <category>
+        <pattern>COCA COLA</pattern>
+        <template>
+            Coca Cola es un refresco de cola muy popular que servimos bien fria. Tambien contamos con Coca Cola Light y Coca Cola Zero.
+        </template>
+    </category>
+
+    <category>
+        <pattern>PEPSI</pattern>
+        <template>
+            Pepsi es un refresco de cola que tambien ofrecemos como opcion, junto con algunas variantes segun disponibilidad.
+        </template>
+    </category>
+
+    <!-- BEBIDAS: NATURALES -->
+    <category>
+        <pattern>BEBIDAS NATURALES</pattern>
+        <template>
+            En bebidas naturales ofrecemos agua natural, agua mineral, limonada, naranjada, agua de horchata, agua de jamaica y agua de tamarindo.
+        </template>
+    </category>
+
+    <!-- BEBIDAS: CALIENTES -->
+    <category>
+        <pattern>BEBIDAS CALIENTES</pattern>
+        <template>
+            En bebidas calientes contamos con cafe americano, cappuccino, te negro, te verde y chocolate caliente.
+        </template>
+    </category>
+
+    <!-- ===================== -->
+    <!--         COMIDA        -->
+    <!-- ===================== -->
+
+    <category>
+        <pattern>COMIDA</pattern>
+        <template>
+            En comida tenemos opciones como hamburguesas, tacos, pasta, pollo, carne, ensaladas y platillos especiales segun la temporada.
+            Puedes preguntarme por COMIDA RAPIDA, COMIDA NAVIDENA o PLATILLOS ESPECIALES.
+        </template>
+    </category>
+
+    <!-- COMIDA RAPIDA / GENERAL -->
+    <category>
+        <pattern>COMIDA RAPIDA</pattern>
+        <template>
+            En comida rapida contamos con hamburguesas, hot dogs, pizza, tacos, burritos, quesadillas, nuggets de pollo, papas fritas y sandwiches.
+        </template>
+    </category>
+
+    <category>
+        <pattern>HAMBURGUESA</pattern>
+        <template>
+            Ofrecemos hamburguesas con carne de res, pollo o version vegetariana, acompanadas de papas fritas.
+        </template>
+    </category>
+
+    <category>
+        <pattern>TACOS</pattern>
+        <template>
+            Servimos tacos de diferentes tipos de carne, dependiendo del menu del dia, acompanados de salsas y limon.
+        </template>
+    </category>
+
+    <category>
+        <pattern>PASTA</pattern>
+        <template>
+            Contamos con opciones de pasta, por ejemplo pasta Alfredo y lasagna, que pueden variar segun la temporada.
+        </template>
+    </category>
+
+    <!-- COMIDA NAVIDENA -->
+    <category>
+        <pattern>COMIDA NAVIDENA</pattern>
+        <template>
+            Para temporada navidena manejamos platillos como pavo horneado, pierna adobada, bacalao a la vizcaina, romeritos, ensalada de manzana, spaghetti navideno, pure de papa, ponche y tamales.
+        </template>
+    </category>
+
+    <category>
+        <pattern>PAVO</pattern>
+        <template>
+            El pavo horneado se sirve con pure de papa y verduras, y suele ser un platillo tipico de Navidad.
+        </template>
+    </category>
+
+    <category>
+        <pattern>ROMERITOS</pattern>
+        <template>
+            Los romeritos son un platillo tradicional navideno preparado generalmente con mole y acompanado de tortitas de camaron.
+        </template>
+    </category>
+
+    <!-- ===================== -->
+    <!--        POSTRES        -->
+    <!-- ===================== -->
+
+    <category>
+        <pattern>POSTRES</pattern>
+        <template>
+            En postres contamos con opciones como ensalada de manzana, galletas navidenas, bunuelos, pastel, helado y otros postres segun la temporada.
+        </template>
+    </category>
+
+    <category>
+        <pattern>BUNUELOS</pattern>
+        <template>
+            Los bunuelos son un postre tipico que se sirve frito y espolvoreado con azucar y a veces con miel o piloncillo.
+        </template>
+    </category>
+
+    <category>
+        <pattern>ENSALADA DE MANZANA</pattern>
+        <template>
+            La ensalada de manzana es un postre navideno que suele prepararse con manzana, crema, nuez y a veces pasas o frutas en almibar.
+        </template>
+    </category>
+
+    <category>
+        <pattern>GALLETAS NAVIDENAS</pattern>
+        <template>
+            Las galletas navidenas son galletas decoradas, usualmente de mantequilla o especias, tipicas de la temporada de Navidad.
+        </template>
+    </category>
+
+    <category>
+        <pattern>HELADO</pattern>
+        <template>
+            El helado se ofrece en diferentes sabores, que pueden cambiar segun la disponibilidad del dia.
+        </template>
+    </category>
+
+    <!-- RESPUESTA GENERAL SI PREGUNTAN POR ALIMENTOS -->
+    <category>
+        <pattern>ALIMENTOS</pattern>
+        <template>
+            Manejamos diferentes tipos de alimentos agrupados en bebidas, comida y postres. 
+            Puedes escribir BEBIDAS, COMIDA o POSTRES para ver mas detalles de cada categoria.
+        </template>
+    </category>
+
+</aiml>

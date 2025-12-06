@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Chatbot</title>
+    <!-- Enlazamos el CSS usando la función url_for de Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Iconos para que se vea bonito -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h3><i class="fas fa-utensils"></i> Chef Bot Multilingüe</h3>
+            <p>Order in: 🇪🇸 🇺🇸 🇫🇷 🇯🇵 🇩🇪</p>
+        </div>
+        
+        <div id="chat-window" class="chat-window">
+            <!-- Aquí aparecen los mensajes -->
+            <div class="bot-message">
+                <div class="message-content">
+                    Hola! Soy tu mesero virtual. Pide tu orden.<br>
+                    <i>Hello! I am your virtual waiter. Please order.</i>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <form id="chat-form">
+                <input type="text" id="user-text" name="msg" placeholder="Escribe tu orden aquí..." autocomplete="off" required>
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $("#chat-form").on("submit", function(event) {
+                event.preventDefault();
+                
+                var userText = $("#user-text").val();
+                
+                // 1. Agregar mensaje del usuario al chat
+                $("#chat-window").append(`
+                    <div class="user-message">
+                        <div class="message-content">${userText}</div>
+                    </div>
+                `);
+                
+                // Limpiar input y bajar scroll
+                $("#user-text").val("");
+                scrollToBottom();
+
+                // 2. Enviar a Flask (Python)
+                $.ajax({
+                    data: { msg: userText },
+                    type: "POST",
+                    url: "/get_response"
+                }).done(function(data) {
+                    // 3. Agregar respuesta del bot
+                    $("#chat-window").append(`
+                        <div class="bot-message">
+                            <div class="message-content">
+                                ${data.response}
+                                <span class="lang-tag">${data.lang}</span>
+                            </div>
+                        </div>
+                    `);
+                    scrollToBottom();
+                });
+            });
+
+            function scrollToBottom() {
+                var chatWindow = document.getElementById("chat-window");
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>

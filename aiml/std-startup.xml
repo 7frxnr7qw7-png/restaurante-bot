@@ -1,0 +1,10 @@
+<aiml version="1.0.1" encoding="UTF-8">
+    <!-- Este es el archivo de arranque XML estándar -->
+    <category>
+        <pattern>LOAD DATA</pattern>
+        <template>
+            <!-- Aquí le decimos que aprenda el archivo del restaurante -->
+            <learn>aiml/restaurante.aiml</learn>
+        </template>
+    </category>
+</aiml>
